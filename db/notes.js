@@ -57,8 +57,9 @@ export function getNotes() {
  * @returns {undefined} if no note with the given ID exists
  */
 export function getNoteById(id) {
-  // TODO
+ return notes.find((note) => note.id === id);
 }
+
 
 /**
  * Creates a note with the given text and appends it into `notes`.
@@ -67,5 +68,7 @@ export function getNoteById(id) {
  * @returns {Note} the newly created note
  */
 export function addNote(text) {
-  // TODO
+const note = { id: notes.length + 1, text };
+  notes.push(note);
+  return note;
 }
